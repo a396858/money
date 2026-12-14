@@ -1555,8 +1555,27 @@ fun EntryCard(
                     onValueChange = onNoteChange,
                     placeholder = { Text("备注（可空）", fontSize = 13.sp, color = Color(0xFFAAB2BC)) },
                     singleLine = true,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(2f)
                 )
+                // 备注框右侧的快捷保存按钮，与键盘保存同功能（原备注框 2/3 + 此按钮 1/3）
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(56.dp)
+                        .background(
+                            if (hasAmount) BrandBlue else Color(0xFFC3CBD6),
+                            shape = RoundedCornerShape(8.dp)
+                        )
+                        .clickable(enabled = hasAmount) { onSave() },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        "保存",
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White
+                    )
+                }
             }
 
             // 金额 + 当前分类

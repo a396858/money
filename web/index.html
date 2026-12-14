@@ -162,12 +162,19 @@
   .seg button.on[data-t="expense"]{color:var(--expense);}
   .seg button.on[data-t="income"]{color:var(--income);}
   .pad .note{
-    flex:1;min-width:0;background:#f4f6f8;border-radius:9px;
+    flex:2;min-width:0;background:#f4f6f8;border-radius:9px;
     padding:7px 10px;font-size:13px;color:var(--text);
     border:1.5px solid transparent;outline:none;
   }
   .pad .note:focus{background:#fff;border-color:#c7dbff;}
   .pad .note::placeholder{color:#aab2bc;}
+  .pad .note-save{
+    flex:1;min-width:0;background:var(--brand);color:#fff;
+    border-radius:9px;font-size:13px;font-weight:600;outline:none;
+    transition:.16s;
+  }
+  .pad .note-save:active{background:#2560d4;}
+  .pad .note-save:disabled{background:#c3cbd6;}
   .amt-row{display:flex;align-items:baseline;gap:4px;padding:5px 12px 6px;}
   .amt-row .cur{font-size:18px;font-weight:600;color:var(--text-2);flex-shrink:0;}
   .amt-row .val{
@@ -481,6 +488,7 @@
         <button data-t="income">收入</button>
       </div>
       <input class="note" id="noteInput" placeholder="备注（可空）" maxlength="40">
+      <button class="note-save" id="noteSaveBtn" disabled>保存</button>
     </div>
     <div class="amt-row">
       <span class="cur">¥</span>
@@ -1050,6 +1058,7 @@
     av.className = 'val ' + (has ? d.type : 'placeholder ' + d.type);
     document.getElementById('dateLabel').textContent = fmtDateHuman(d.date) + ' ' + fmtWeekday(d.date);
     document.getElementById('saveBtn').disabled = !has;
+    document.getElementById('noteSaveBtn').disabled = !has;
 
     var c = findCat(d.type, d.cat);
     document.getElementById('catNow').textContent = c ? c.n : '未分类';
@@ -1464,6 +1473,7 @@
 
     document.getElementById('mask').addEventListener('click', closeAll);
     document.getElementById('saveBtn').addEventListener('click', commit);
+    document.getElementById('noteSaveBtn').addEventListener('click', commit);
     document.getElementById('closeDetail').addEventListener('click', function(){ closeSheet('detailSheet'); });
     document.getElementById('delBtn').addEventListener('click', function(){
       if(window.confirm('删除这笔记录？')) removeDetail();
