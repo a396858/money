@@ -1,6 +1,6 @@
 {
-  "name": "记账本 · 简单本地记账",
-  "short_name": "记账本",
+  "name": "My Ledger · Simple Local Bookkeeping",
+  "short_name": "My Ledger",
   "description": "极简本地记账：记一笔、看流水、月度合计、导出 CSV。数据只存在你的设备上。",
   "start_url": "./index.html",
   "scope": "./",
